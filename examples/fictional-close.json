@@ -1,0 +1,63 @@
+{
+  "period": {
+    "start": "2026-12-01",
+    "end": "2027-01-01"
+  },
+  "plan_version": "demo-v1",
+  "actors": [
+    {
+      "id": "maker",
+      "role": "preparer"
+    },
+    {
+      "id": "checker",
+      "role": "reviewer"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "bank-check",
+      "preparer": "maker",
+      "dependencies": [],
+      "evidence_ids": [
+        "bank"
+      ]
+    },
+    {
+      "id": "close-check",
+      "preparer": "maker",
+      "dependencies": [
+        "bank-check"
+      ],
+      "evidence_ids": [
+        "summary"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "task_id": "bank-check",
+      "id": "bank",
+      "content": "SYNTHETIC BANK CHECK",
+      "sha256": "23f10560a2ad8df730e95d2028b8c4ca9f567b5890655cc969a23b8459a6fecf"
+    },
+    {
+      "task_id": "close-check",
+      "id": "summary",
+      "content": "SYNTHETIC CLOSE SUMMARY",
+      "sha256": "319d3d91dcb01a8e6bcc8d5d403fa167df76ff37797395aae1d5c865da6b3a52"
+    }
+  ],
+  "approvals": [
+    {
+      "task_id": "bank-check",
+      "reviewer": "checker",
+      "binding_sha256": "1d7b8045172e12d3cd9ccc3da5e751762744e390b54e91a38173aa57215d9c7e"
+    },
+    {
+      "task_id": "close-check",
+      "reviewer": "checker",
+      "binding_sha256": "9a7614a45eae3a95f89e2c3a802eeae2c27dceea40215fa6d4a7f905c0664491"
+    }
+  ]
+}

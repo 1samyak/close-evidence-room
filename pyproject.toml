@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "close-evidence-room"
+version = "0.1.0"
+description = "Offline accounting close evidence and dependency preview"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = []
+keywords = ["fintech", "accounting", "evidence", "governance"]
+
+[project.scripts]
+close-evidence-room = "close_evidence_room.cli:main"
+
+[tool.setuptools]
+packages = ["close_evidence_room"]
